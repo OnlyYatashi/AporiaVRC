@@ -24,7 +24,19 @@ dotnet build Aporia.csproj -c Release -p:GameDir="C:\Path\To\VRChat"
 - `src/AporiaConfig.cs` — shared client state
 - `src/vendor/` — ported VRTool / button API
 - `assets/`, `Resources/` — embedded logo and sprites
+- `standalone/` — standalone C++ (Win32 + DirectX 11 + ImGui) UI port, buildable and runnable without VRChat
+
+## Standalone build
+
+A standalone Windows C++ port of the UI ships in [`standalone/`](standalone/README.md):
+
+```powershell
+cmake -S standalone -B standalone/build -G "Visual Studio 18 2026" -A x64
+cmake --build standalone/build --config Release
+```
+
+Run `standalone/build/Release/AporiaStandalone.exe`. `Insert` toggles the overlay and `F1` toggles the Quick Menu preview.
 
 ## Status
 
-`ml` build 0.1.0. Many toggles are UI scaffolding; VRChat wiring lands module by module.
+`ml` build 0.1.0. Many toggles are UI scaffolding; VRChat wiring lands module by module. The standalone port reproduces the UI, theme, config and branding only.

@@ -7,6 +7,12 @@ Mods/
 *.suo
 .vs/
 
+# Standalone C++ build
+standalone/build/
+standalone/out/
+aporia.cfg
+aporia.log
+
 # OS
 Thumbs.db
 .DS_Store
