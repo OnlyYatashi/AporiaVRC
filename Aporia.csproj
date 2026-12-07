@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>Aporia</AssemblyName>
+    <Product>Aporia</Product>
+    <RootNamespace>Aporia</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- No implicit System.* ref pack clash with the game's Il2Cpp assemblies; we only reference the loader stack. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <!-- The test install the loader actually launches (see memory PATHS). Override with -p:GameDir=... -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Users\devin\Desktop\Infinium Builds\_InfiniumTest6</GameDir>
+    <OutputPath>$(GameDir)\Mods\</OutputPath>
+  </PropertyGroup>
+
+  <!-- Nothing but Aporia.dll belongs in Mods: every reference stays non-copy-local (same rule as Infinium.csproj). -->
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>False</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <!-- QM-only port: the Main Menu button controls pull in version-drifting obfuscated type names Aporia doesn't need. -->
+  <ItemGroup>
+    <Compile Remove="src\vendor\ButtonApi\MainMenu\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets\aporia_logo.png">
+      <LogicalName>Aporia.aporia_logo.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="assets\aporia_mark.png">
+      <LogicalName>Aporia.aporia_mark.png</LogicalName>
+    </EmbeddedResource>
+    <!-- VRTool button-API sprites, kept under their original logical names (VRTool.sprites.<name>.png). -->
+    <EmbeddedResource Include="Resources\sprites\*.png">
+      <LogicalName>VRTool.sprites.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Loader runtime: only the four we actually bind against. -->
+    <Reference Include="MelonLoader">
+      <HintPath>$(GameDir)\MelonLoader\net6\MelonLoader.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\MelonLoader\net6\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Common.dll</HintPath>
+    </Reference>
+
+    <!-- ImGui.NET ships in the loader's UserLibs already (Infinium installs it); native cimgui.dll sits at the game root. -->
+    <Reference Include="ImGui.NET">
+      <HintPath>$(GameDir)\UserLibs\ImGui.NET.dll</HintPath>
+    </Reference>
+
+    <!-- Every Il2Cpp game assembly (UnityEngine.* modules + all VRChat). Globbed: the identity is the full path, resolved directly. -->
+    <Reference Include="$(GameDir)\MelonLoader\Il2CppAssemblies\*.dll" />
+  </ItemGroup>
+
+</Project>

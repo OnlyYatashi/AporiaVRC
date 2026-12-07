@@ -1,0 +1,12 @@
+# Build output
+obj/
+bin/
+_buildcheck/
+Mods/
+*.user
+*.suo
+.vs/
+
+# OS
+Thumbs.db
+.DS_Store
